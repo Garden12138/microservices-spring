@@ -1,9 +1,9 @@
 server:
-  port: 8762
+  port: ${SERVER_PORT:8762}
 
 spring:
   application:
-    name: provider
+    name: ${APPLICATION_NAME:provider}
   cloud:
     nacos:
       discovery:
