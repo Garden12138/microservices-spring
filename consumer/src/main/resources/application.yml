@@ -10,7 +10,7 @@ spring:
         server-addr: ${NACOS_DISCOVERY_SERVERADDR:127.0.0.1:8848}
     sentinel:
       transport:
-        port: ${SENTINEL_TRANSPORT_PORT:8763}
+        port: ${SENTINEL_TRANSPORT_PORT:18763}
         dashboard: ${SENTINEL_TRANSPORT_DASHBOARD:localhost:8748}
   sleuth:
     sampler:
@@ -21,6 +21,6 @@ spring:
     base-url: ${ZIPKIN_BASEURL:http://localhost:9411/}
     service:
       name: ${ZIPKIN_SERVICE_NAME:consumer}
-#feign:
-#  sentinel:
-#    enabled: true
+feign:
+  sentinel:
+    enabled: true
