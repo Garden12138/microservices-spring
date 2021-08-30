@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: ${APPLICATION_NAME:gateway}
+  cloud:
+    nacos:
+      config:
+        server-addr: ${NACOS_CONFIG_SERVERADDR:127.0.0.1:8848}
+        prefix: ${NACOS_CONFIG_PREFIX:gateway}
+        file-extension: ${NACOS_CONFIG_FILEEXTENSION:yaml}
+  profiles:
+    active: ${PROFILES_ACTIVE:dev}
