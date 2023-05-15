@@ -4,7 +4,7 @@ spring:
   cloud:
     nacos:
       config:
-        server-addr: ${NACOS_CONFIG_SERVERADDR:127.0.0.1:8848}
+        server-addr: ${NACOS_CONFIG_SERVERADDR:116.205.156.93:8848}
         prefix: ${NACOS_CONFIG_PREFIX:consumer}
         file-extension: ${NACOS_CONFIG_FILEEXTENSION:yaml}
   profiles:

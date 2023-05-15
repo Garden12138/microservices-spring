@@ -7,13 +7,4 @@ spring:
   cloud:
     nacos:
       discovery:
-        server-addr: ${NACOS_DISCOVERY_SERVERADDR:127.0.0.1:8848}
-  sleuth:
-    sampler:
-      probability: 1
-  zipkin:
-    sender:
-      type: web
-    base-url: ${ZIPKIN_BASEURL:http://localhost:9411/}
-    service:
-      name: ${ZIPKIN_SERVICE_NAME:provider}
+        server-addr: ${NACOS_DISCOVERY_SERVERADDR:116.205.156.93:8848}

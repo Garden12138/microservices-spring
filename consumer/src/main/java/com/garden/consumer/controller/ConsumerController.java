@@ -1,6 +1,8 @@
 package com.garden.consumer.controller;
 
 import com.garden.consumer.feign.ProviderFeign;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
@@ -14,6 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RefreshScope
 public class ConsumerController {
 
+    private static Logger logger = LoggerFactory.getLogger(ConsumerController.class);
+
     @Autowired
     private ProviderFeign providerFeign;
 
@@ -22,6 +26,8 @@ public class ConsumerController {
 
     @GetMapping("/hi")
     public String hi() {
+        logger.info("invoke consumer hi");
+        logger.error("mock invoke consumer error");
         return providerFeign.hi("consumer");
     }
 
