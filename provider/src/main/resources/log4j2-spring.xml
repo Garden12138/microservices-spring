@@ -2,8 +2,8 @@
 <Configuration>
     <!--<Configuration status="WARN" monitorInterval="30"> -->
     <properties>
-        <!-- 设置日志文件路径，推荐格式为：${USER_HOME}/${APP_NAME}/logs 其中不同操作系统路径分割符不同：windows为\ linux为/ 如/data/microservices-provider/logs -->
-        <property name="LOG_HOME">C:\Users\EDY\microservices-provider\logs</property>
+        <!-- 设置日志文件路径，推荐格式为：${USER_HOME}/${APP_NAME}/logs 其中不同操作系统路径分割符不同：windows为\ linux为/ -->
+        <property name="LOG_HOME">/data/logs</property>
     </properties>
     <Appenders>
         <!--*********************控制台日志***********************-->
