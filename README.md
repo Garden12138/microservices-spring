@@ -34,7 +34,7 @@
   
   ```
   docker pull nacos/nacos-server:1.4.1
-  docker run --name nacos --restart=always -d -p 8849:8848 -e MODE=standalone nacos/nacos-server:1.4.1
+  docker run --name nacos --restart=always -d -p 8848:8848 -e MODE=standalone nacos/nacos-server:1.4.1
   ```
 * zipkin
   
