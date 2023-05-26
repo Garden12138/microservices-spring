@@ -29,7 +29,29 @@
   java -Dserver.port=8748 -Dcsp.sentinel.dashboard.server=localhost:8748 -Dproject.name=sentinel-dashboard -jar sentinel-dashboard-1.8.2.jar
   ```
   
+#### docker启动基础服务
+* nacos
+  
+  ```
+  docker pull nacos/nacos-server:1.4.1
+  docker run --name nacos --restart=always -d -p 8849:8848 -e MODE=standalone nacos/nacos-server:1.4.1
+  ```
+* zipkin
+  
+  ```
+  docker pull openzipkin/zipkin:latest
+  docker run --name zipkin --restart=always -d -p 9411:9411 openzipkin/zipkin:latest
+  ```
+* sentinel
+  
+  ```
+  docker pull bladex/sentinel-dashboard:1.8.0
+  docker run --name sentinel --restart=always -d -p 8748:8748 bladex/sentinel-dashboard:1.8.0
+  ```
+  
 #### 参考文献
 
 * [Spring Cloud](https://spring.io/projects/spring-cloud)
 * [版本说明](https://github.com/alibaba/spring-cloud-alibaba/wiki/%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E)
+* [Dockerhub nacos-server](https://hub.docker.com/r/nacos/nacos-server)
+* [Dockerhub zipkin](https://hub.docker.com/r/openzipkin/zipkin)
