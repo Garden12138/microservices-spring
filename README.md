@@ -45,8 +45,8 @@
 * sentinel
   
   ```
-  docker pull bladex/sentinel-dashboard:1.8.0
-  docker run --name sentinel --restart=always -d -p 8748:8748 bladex/sentinel-dashboard:1.8.0
+  docker pull garden12138/sentinel-dashboard:1.8.0
+  docker run --name sentinel --restart=always -d -p 8748:8080 garden12138/sentinel-dashboard:1.8.0
   ```
   
 #### 参考文献
