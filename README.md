@@ -23,7 +23,7 @@
   cd /Users/cengjiada/Documents/study/bash/zipkin
   java -jar zipkin.jar
   ```
-* sentinel
+* sentinel-dashboard
   ```
   cd /Users/cengjiada/Downloads
   java -Dserver.port=8748 -Dcsp.sentinel.dashboard.server=localhost:8748 -Dproject.name=sentinel-dashboard -jar sentinel-dashboard-1.8.2.jar
@@ -42,11 +42,11 @@
   docker pull openzipkin/zipkin:latest
   docker run --name zipkin --restart=always -d -p 9411:9411 openzipkin/zipkin:latest
   ```
-* sentinel
+* sentinel-dashboard
   
   ```
   docker pull garden12138/sentinel-dashboard:1.8.0
-  docker run --name sentinel --restart=always -d -p 8748:8080 garden12138/sentinel-dashboard:1.8.0
+  docker run --name sentinel-dashboard --restart=always -d -p 8748:8080 -e sentinel.dashboard.auth.username=sentinel -e sentinel.dashboard.auth.password=garden520 garden12138/sentinel-dashboard:1.8.0
   ```
   
 #### 参考文献
