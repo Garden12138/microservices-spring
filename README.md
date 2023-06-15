@@ -8,9 +8,12 @@
   * spring-cloud-alibaba：2021.1
 
 #### 模块介绍
-* gateway：业务网关
-* consumer：服务消费者
-* provider：服务提供者
+* gateway：业务网关-8764
+* consumer：服务消费者-8763
+* provider：服务提供者-8762
+* seata-account：Seata账户服务-8765
+* seata-order：Seata订单服务-8766
+* seata-stock：Seata仓储服务-8767
 
 #### 本地启动基础服务
 * nacos

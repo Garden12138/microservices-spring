@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: ${APPLICATION_NAME:seata-stock}
+  cloud:
+    nacos:
+      config:
+        server-addr: ${NACOS_CONFIG_SERVERADDR:159.75.138.212:8848}
+        prefix: ${NACOS_CONFIG_PREFIX:seata-stock}
+        file-extension: ${NACOS_CONFIG_FILEEXTENSION:yaml}
+  profiles:
+    active: ${PROFILES_ACTIVE:dev}

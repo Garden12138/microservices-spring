@@ -1,0 +1,19 @@
+server:
+  port: ${SERVER_PORT:8765}
+
+spring:
+  application:
+    name: ${APPLICATION_NAME:seata-account}
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_DISCOVERY_SERVERADDR:159.75.138.212:8848}
+  sleuth:
+    sampler:
+      probability: 1
+  zipkin:
+    sender:
+      type: web
+    base-url: ${ZIPKIN_BASEURL:http://159.75.138.212:9411/}
+    service:
+      name: ${ZIPKIN_SERVICE_NAME:seata-account}

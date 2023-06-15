@@ -1,0 +1,27 @@
+server:
+  port: ${SERVER_PORT:8766}
+
+spring:
+  application:
+    name: ${APPLICATION_NAME:seata-order}
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_DISCOVERY_SERVERADDR:159.75.138.212:8848}
+    sentinel:
+      transport:
+        port: ${SENTINEL_TRANSPORT_PORT:18766}
+        dashboard: ${SENTINEL_TRANSPORT_DASHBOARD:159.75.138.212:8748}
+        clientIp: ${SENTINEL_TRANSPORT_CLIENTIP:159.75.138.212}
+  sleuth:
+    sampler:
+      probability: 1
+  zipkin:
+    sender:
+      type: web
+    base-url: ${ZIPKIN_BASEURL:http://159.75.138.212:9411/}
+    service:
+      name: ${ZIPKIN_SERVICE_NAME:seata-order}
+feign:
+  sentinel:
+    enabled: true
