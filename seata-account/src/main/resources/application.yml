@@ -8,9 +8,29 @@ spring:
     nacos:
       discovery:
         server-addr: ${NACOS_DISCOVERY_SERVERADDR:159.75.138.212:8848}
-  sleuth:
+        group: SEATA_GROUP
     sampler:
       probability: 1
+    alibaba:
+      seata:
+        # 与seata-server的config.txt文件中的service.vgroupMapping后的值保持一致即，使nacos config中要存在dataId为service.vgroupMapping.saint-trade-tx-group的配置
+        tx-service-group: saint-trade-tx-group
+        # 采用nacos作为注册中心（与seata-server一致）
+        registry:
+          type: nacos
+          nacos:
+            # seata-server应用名称
+            application: seata-server
+            # seata-server注册nacos服务地址
+            server-addr: ${NACOS_DISCOVERY_SERVERADDR:159.75.138.212:8848}
+            group: SEATA_GROUP
+        # 采用nacos作为配置中心（与seata-server一致）
+        config:
+          type: nacos
+          nacos:
+            server-addr: ${NACOS_DISCOVERY_SERVERADDR:159.75.138.212:8848}
+            group: SEATA_GROUP
+      sleuth:
   zipkin:
     sender:
       type: web
