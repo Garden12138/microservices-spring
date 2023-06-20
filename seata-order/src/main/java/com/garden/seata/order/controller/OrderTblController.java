@@ -3,6 +3,7 @@ package com.garden.seata.order.controller;
 
 import com.garden.seata.order.service.OrderTblService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import lombok.extern.slf4j.Slf4j;
@@ -22,5 +23,11 @@ public class OrderTblController {
 
     @Autowired
     private OrderTblService orderTblService;
+
+    @GetMapping("/create")
+    public Boolean create(String userId, String commodityCode, Integer count) {
+        orderTblService.create(userId, commodityCode, count);
+        return true;
+    }
 
 }

@@ -5,6 +5,8 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
+import java.math.BigDecimal;
+
 
 /**
  * @author Garden
@@ -20,6 +22,6 @@ public class OrderTblEntity {
     private String userId;
     private String commodityCode;
     private Integer count;
-    private Integer money;
+    private BigDecimal money;
 
 }
