@@ -5,6 +5,8 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
+import java.math.BigDecimal;
+
 /**
  * @author Garden
  * @version 1.0
@@ -18,6 +20,6 @@ public class AccountTblEntity {
     @TableId(value = "id",type = IdType.AUTO)
     private Long id;
     private String userId;
-    private Integer money;
+    private BigDecimal money;
 
 }
