@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 /**
  * Created by Garden on 7/29/21 5:34 PM
  */
-@FeignClient(value = "seata-account", url = "/api/accounttbl")
+@FeignClient(value = "seata-account", path = "/api/accounttbl")
 public interface AccountTblFeign {
 
     @GetMapping("/debit")
