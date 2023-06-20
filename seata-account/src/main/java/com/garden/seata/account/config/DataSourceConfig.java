@@ -1,4 +1,4 @@
-package com.garden.seata.account;
+package com.garden.seata.account.config;
 
 import com.alibaba.druid.pool.DruidDataSource;
 import io.seata.rm.datasource.DataSourceProxy;
