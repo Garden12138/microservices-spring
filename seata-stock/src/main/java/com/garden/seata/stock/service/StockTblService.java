@@ -12,5 +12,7 @@ import com.garden.seata.stock.entity.StockTblEntity;
  */
 public interface StockTblService extends IService<StockTblEntity> {
 
+    void deduct(String commodityCode, int count);
+
 }
 

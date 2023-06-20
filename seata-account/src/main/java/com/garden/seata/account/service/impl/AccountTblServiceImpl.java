@@ -25,7 +25,7 @@ public class AccountTblServiceImpl extends ServiceImpl<AccountTblMapper, Account
             throw new RuntimeException("account branch exception: account is null");
         }
         account.setMoney(account.getMoney().subtract(num));
-        this.save(account);
+        this.updateById(account);
         // 用于校验分支事务回滚
         if (ERROR_USER_ID.equals(userId)) {
             throw new RuntimeException("account branch exception: account is invalid");
