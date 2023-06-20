@@ -13,8 +13,6 @@ import java.math.BigDecimal;
 
 
 /**
- * 
- *
  * @author Garden
  * @version 1.0
  * @date 2023-06-19 16:00:57
@@ -29,7 +27,7 @@ public class AccountTblController {
     private AccountTblService accountTblService;
 
     @GetMapping("/debit")
-    public Boolean debit(@RequestParam(name = "userId") String userId, @RequestParam(name = "money")BigDecimal money) {
+    public Boolean debit(@RequestParam(name = "userId") String userId, @RequestParam(name = "money") BigDecimal money) {
         accountTblService.debit(userId, money);
         return true;
     }
