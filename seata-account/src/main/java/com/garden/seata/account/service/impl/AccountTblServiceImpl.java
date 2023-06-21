@@ -20,7 +20,7 @@ public class AccountTblServiceImpl extends ServiceImpl<AccountTblMapper, Account
 
     @Transactional(rollbackFor = Exception.class)
     public void debit(String userId, BigDecimal num) {
-        AccountTblEntity account = this.getOne(new QueryWrapper<AccountTblEntity>().eq("userId", userId));
+        AccountTblEntity account = this.getOne(new QueryWrapper<AccountTblEntity>().eq("user_id", userId));
         if (null == account) {
             throw new RuntimeException("account branch exception: account is null");
         }
