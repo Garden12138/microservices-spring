@@ -51,6 +51,27 @@
   docker pull garden12138/sentinel-dashboard:1.8.0
   docker run --name sentinel-dashboard --restart=always -d -p 8748:8080 -e sentinel.dashboard.auth.username=sentinel -e sentinel.dashboard.auth.password=garden520 garden12138/sentinel-dashboard:1.8.0
   ```
+
+#### 基础服务远程访问方式
+* nacos
+  
+  ```
+  http://159.75.138.212:8848/nacos
+  nacos/garden520
+  ```
+
+* zipkin
+  
+  ```
+  http://159.75.138.212:9411/zipkin/
+  ```
+
+* sentinel-dashboard
+  
+  ```
+  http://159.75.138.212:8748/#/login
+  sentinel/garden520
+  ```
   
 #### 参考文献
 
