@@ -14,15 +14,6 @@ spring:
         port: ${SENTINEL_TRANSPORT_PORT:18767}
         dashboard: ${SENTINEL_TRANSPORT_DASHBOARD:159.75.138.212:8748}
         clientIp: ${SENTINEL_TRANSPORT_CLIENTIP:159.75.138.212}
-  sleuth:
-    sampler:
-      probability: 1
-  zipkin:
-    sender:
-      type: web
-    base-url: ${ZIPKIN_BASEURL:http://159.75.138.212:9411/}
-    service:
-      name: ${ZIPKIN_SERVICE_NAME:seata-stock}
 
 feign:
   sentinel:

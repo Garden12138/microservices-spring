@@ -31,15 +31,7 @@ spring:
             - Path=/consumer/**
           filters:
             - StripPrefix=1
-  sleuth:
-    sampler:
-      probability: 1
-  zipkin:
-    sender:
-      type: web
-    base-url: ${ZIPKIN_BASEURL:http://159.75.138.212:9411/}
-    service:
-      name: ${ZIPKIN_SERVICE_NAME:gateway}
+
 feign:
   sentinel:
     enabled: true
