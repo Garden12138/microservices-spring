@@ -1,11 +1,13 @@
 # microservices-spring
 
 #### 项目介绍
-* 微服务-Spring体系
+* 微服务-Spring体系V1
 * 框架版本
   * spring-boot：2.4.2
   * spring-cloud：2020.0.1
   * spring-cloud-alibaba：2021.1
+* 集成生态
+  * Nacos + SpringCloud Gateway + SprngCloud Sleuth + Zipkin + Sentinel + Seata
 
 #### 模块介绍
 * gateway：业务网关-8764
@@ -21,11 +23,13 @@
   cd /Users/cengjiada/Documents/study/gitee/nacos/distribution/target/nacos-server-2.0.3-SNAPSHOT/nacos/bin
   bash startup.sh -m standalone
   ```
+  
 * zipkin
   ```
   cd /Users/cengjiada/Documents/study/bash/zipkin
   java -jar zipkin.jar
   ```
+  
 * sentinel-dashboard
   ```
   cd /Users/cengjiada/Downloads
@@ -34,19 +38,18 @@
   
 #### docker启动基础服务
 * nacos
-  
   ```
   docker pull nacos/nacos-server:1.4.1
   docker run --name nacos --restart=always -d -p 8848:8848 -e MODE=standalone nacos/nacos-server:1.4.1
   ```
-* zipkin
   
+* zipkin
   ```
   docker pull openzipkin/zipkin:latest
   docker run --name zipkin --restart=always -d -p 9411:9411 openzipkin/zipkin:latest
   ```
-* sentinel-dashboard
   
+* sentinel-dashboard
   ```
   docker pull garden12138/sentinel-dashboard:1.8.0
   docker run --name sentinel-dashboard --restart=always -d -p 8748:8080 -e sentinel.dashboard.auth.username=sentinel -e sentinel.dashboard.auth.password=garden520 garden12138/sentinel-dashboard:1.8.0
@@ -54,20 +57,17 @@
 
 #### 基础服务远程访问方式
 * nacos
-  
   ```
   http://159.75.138.212:8848/nacos
   nacos/garden520
   ```
 
 * zipkin
-  
   ```
   http://159.75.138.212:9411/zipkin/
   ```
 
 * sentinel-dashboard
-  
   ```
   http://159.75.138.212:8748/#/login
   sentinel/garden520
