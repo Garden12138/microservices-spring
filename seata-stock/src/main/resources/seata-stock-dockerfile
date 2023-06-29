@@ -1,0 +1,7 @@
+FROM garden12138/sk-agent8.7-openjdk8:1.0.0
+LABEL author="Garden" version="2.0.0" description="seata-stock-service"
+USER root
+ADD seata-stock-2.0.0.jar /app.jar
+VOLUME ["/data/logs"]
+EXPOSE 8763
+ENTRYPOINT ["java", "-javaagent:/sk-bin/agent/skywalking-agent.jar", "-Dskywalking.agent.service_name=seata-stock-service", "-Dskywalking.collector.backend_service=114.132.78.39:11800", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app.jar", "--spring.profiles.active=dev"]

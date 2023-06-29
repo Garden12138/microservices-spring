@@ -1,0 +1,6 @@
+#!/bin/bash
+docker stop provider-service
+docker rm provider-service
+docker rmi garden12138/provider-service:v2.0.0
+docker build -t garden12138/provider-service:v2.0.0 -f provider-dockerfile .
+docker run --name provider-service -d -p 8763:8763 -v /data/logs/microservices-provider:/data/logs garden12138/provider-service:v2.0.0
