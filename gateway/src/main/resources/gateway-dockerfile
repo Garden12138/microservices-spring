@@ -1,0 +1,7 @@
+FROM openjdk:8-jdk-alpine
+LABEL author="Garden" version="1.0.0" description="gateway-service"
+USER root
+ADD gateway-1.0.0.jar /app.jar
+VOLUME ["/data/logs"]
+EXPOSE 8763
+ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app.jar", "--spring.profiles.active=dev"]
