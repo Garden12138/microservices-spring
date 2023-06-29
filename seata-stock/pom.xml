@@ -99,6 +99,7 @@
                 </executions>
                 <configuration>
                     <mainClass>com.garden.seata.stock.SeataStockApplication</mainClass>
+                    <outputDirectory>./target/classes</outputDirectory>
                 </configuration>
             </plugin>
         </plugins>

@@ -75,6 +75,7 @@
                 </executions>
                 <configuration>
                     <mainClass>com.garden.consumer.ConsumerApplication</mainClass>
+                    <outputDirectory>./target/classes</outputDirectory>
                 </configuration>
             </plugin>
         </plugins>
