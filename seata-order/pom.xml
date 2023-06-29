@@ -91,6 +91,7 @@
                 </executions>
                 <configuration>
                     <mainClass>com.garden.seata.order.SeataOrderApplication</mainClass>
+                    <outputDirectory>./target/classes</outputDirectory>
                 </configuration>
             </plugin>
         </plugins>

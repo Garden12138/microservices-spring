@@ -51,6 +51,7 @@
                 </executions>
                 <configuration>
                     <mainClass>com.garden.provider.ProviderApplication</mainClass>
+                    <outputDirectory>./target/classes</outputDirectory>
                 </configuration>
             </plugin>
         </plugins>

@@ -66,6 +66,7 @@
                 </executions>
                 <configuration>
                     <mainClass>com.garden.gateway.GatewayApplication</mainClass>
+                    <outputDirectory>./target/classes</outputDirectory>
                 </configuration>
             </plugin>
         </plugins>

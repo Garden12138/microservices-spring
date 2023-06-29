@@ -91,6 +91,7 @@
                 </executions>
                 <configuration>
                     <mainClass>com.garden.seata.account.SeataAccountApplication</mainClass>
+                    <outputDirectory>./target/classes</outputDirectory>
                 </configuration>
             </plugin>
         </plugins>
