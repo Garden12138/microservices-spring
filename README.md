@@ -1,11 +1,13 @@
 # microservices-spring
 
 #### 项目介绍
-* 微服务-Spring体系
+* 微服务-Spring体系V2
 * 框架版本
   * spring-boot：2.4.2
   * spring-cloud：2020.0.1
   * spring-cloud-alibaba：2021.1
+* 集成生态
+  * Nacos + SpringCloud Gateway + Skywalking + Sentinel + Seata
 
 #### 模块介绍
 * gateway：业务网关-8764
@@ -21,11 +23,7 @@
   cd /Users/cengjiada/Documents/study/gitee/nacos/distribution/target/nacos-server-2.0.3-SNAPSHOT/nacos/bin
   bash startup.sh -m standalone
   ```
-* zipkin
-  ```
-  cd /Users/cengjiada/Documents/study/bash/zipkin
-  java -jar zipkin.jar
-  ```
+  
 * sentinel-dashboard
   ```
   cd /Users/cengjiada/Downloads
@@ -34,43 +32,37 @@
   
 #### docker启动基础服务
 * nacos
-  
   ```
   docker pull nacos/nacos-server:1.4.1
   docker run --name nacos --restart=always -d -p 8848:8848 -e MODE=standalone nacos/nacos-server:1.4.1
   ```
-* zipkin
   
-  ```
-  docker pull openzipkin/zipkin:latest
-  docker run --name zipkin --restart=always -d -p 9411:9411 openzipkin/zipkin:latest
-  ```
 * sentinel-dashboard
-  
   ```
   docker pull garden12138/sentinel-dashboard:1.8.0
   docker run --name sentinel-dashboard --restart=always -d -p 8748:8080 -e sentinel.dashboard.auth.username=sentinel -e sentinel.dashboard.auth.password=garden520 garden12138/sentinel-dashboard:1.8.0
   ```
 
+* [skywalking-oap](https://gitee.com/FSDGarden/learn-note/blob/master/skywalking/Use%20docker%20deploy%20skywalking%20oap.md)
+
+* [skywalking-ui](https://gitee.com/FSDGarden/learn-note/blob/master/skywalking/Use%20docker%20deploy%20skywalking%20ui.md) 
+
 #### 基础服务远程访问方式
 * nacos
-  
   ```
   http://159.75.138.212:8848/nacos
   nacos/garden520
   ```
-
-* zipkin
   
-  ```
-  http://159.75.138.212:9411/zipkin/
-  ```
-
 * sentinel-dashboard
-  
   ```
   http://159.75.138.212:8748/#/login
   sentinel/garden520
+  ```
+  
+* skywalking-ui
+  ```
+  http://114.132.78.39:18080
   ```
   
 #### 参考文献
@@ -78,4 +70,4 @@
 * [Spring Cloud](https://spring.io/projects/spring-cloud)
 * [版本说明](https://github.com/alibaba/spring-cloud-alibaba/wiki/%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E)
 * [Dockerhub nacos-server](https://hub.docker.com/r/nacos/nacos-server)
-* [Dockerhub zipkin](https://hub.docker.com/r/openzipkin/zipkin)
+* [skywalking Projects and Documentation](https://skywalking.apache.org/docs/)
