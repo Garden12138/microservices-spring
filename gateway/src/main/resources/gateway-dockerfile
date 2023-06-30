@@ -4,4 +4,4 @@ USER root
 ADD gateway-2.0.0.jar /app.jar
 VOLUME ["/data/logs"]
 EXPOSE 8763
-ENTRYPOINT ["java", "-javaagent:/sk-bin/agent/skywalking-agent.jar", "-Dskywalking.agent.service_name=gateway-service", "-Dskywalking.collector.backend_service=114.132.78.39:11800", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app.jar", "--spring.profiles.active=dev"]
+ENTRYPOINT ["java", "-javaagent:/sk-bin/agent/skywalking-agent.jar", "-Dskywalking.agent.service_name=gateway-service", "-Dskywalking.collector.backend_service=114.132.78.39:11800", "-Dskywalking.plugin.toolkit.log.grpc.reporter.server_host=114.132.78.39", "-Dskywalking.plugin.toolkit.log.grpc.reporter.server_port=11800", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app.jar", "--spring.profiles.active=dev"]
