@@ -1,5 +1,6 @@
 package com.garden.provider;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * Created by Garden on 7/29/21 4:48 PM
  */
+@Slf4j
 @SpringBootApplication
 @EnableDiscoveryClient
 @RestController
@@ -26,6 +28,8 @@ public class ProviderApplication {
 
     @GetMapping("/hi")
     public String hi(@RequestParam(value = "name", defaultValue = "consumer",required = false) String name) {
-        return "hello " + name + ", i'm provider ,my port:" + port;
+        String hi = "hello " + name + ", i'm provider ,my port:" + port;
+        log.info(hi);
+        return hi;
     }
 }

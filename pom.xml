@@ -25,6 +25,7 @@
         <mysql.version>8.0.31</mysql.version>
         <mybatis-plus.version>3.4.1</mybatis-plus.version>
         <druid.version>1.2.4</druid.version>
+        <skywalking-logback.version>8.7.0</skywalking-logback.version>
     </properties>
 
     <dependencyManagement>
