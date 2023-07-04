@@ -4,6 +4,7 @@ import com.garden.seata.order.entity.OrderTblEntity;
 import com.garden.seata.order.fegin.AccountTblFeign;
 import com.garden.seata.order.mapper.OrderTblMapper;
 import com.garden.seata.order.service.OrderTblService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 
-
+@Slf4j
 @Service("orderTblService")
 public class OrderTblServiceImpl extends ServiceImpl<OrderTblMapper, OrderTblEntity> implements OrderTblService {
 
@@ -21,6 +22,7 @@ public class OrderTblServiceImpl extends ServiceImpl<OrderTblMapper, OrderTblEnt
 
     @Transactional
     public void create(String userId, String commodityCode, Integer count) {
+        log.info("创建订单开始...");
         // 创建订单，默认单价为5
         BigDecimal orderMoney = new BigDecimal(count).multiply(new BigDecimal(5));
         OrderTblEntity order = new OrderTblEntity();
@@ -31,6 +33,7 @@ public class OrderTblServiceImpl extends ServiceImpl<OrderTblMapper, OrderTblEnt
         this.save(order);
         // 扣减账户余额
         accountTblFeign.debit(userId, orderMoney);
+        log.info("创建订单结束...");
     }
 
 }
