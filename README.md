@@ -55,6 +55,8 @@
   docker run --name sentinel-dashboard --restart=always -d -p 8748:8080 -e sentinel.dashboard.auth.username=sentinel -e sentinel.dashboard.auth.password=garden520 garden12138/sentinel-dashboard:1.8.0
   ```
 
+* [elk stack](https://gitee.com/FSDGarden/learn-note/blob/master/elk/Use%20docker%20deploy%20elk%20stack.md)
+
 #### 基础服务远程访问方式
 * nacos
   ```
@@ -72,6 +74,12 @@
   http://159.75.138.212:8748/#/login
   sentinel/garden520
   ```
+
+* kibana
+  ```
+  http://114.132.78.39:5601/
+  elastic/garden520
+  ```
   
 #### 参考文献
 
@@ -79,3 +87,5 @@
 * [版本说明](https://github.com/alibaba/spring-cloud-alibaba/wiki/%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E)
 * [Dockerhub nacos-server](https://hub.docker.com/r/nacos/nacos-server)
 * [Dockerhub zipkin](https://hub.docker.com/r/openzipkin/zipkin)
+* [zipkin 常规 logback 日志 在 logstash 的管道配置](https://gitee.com/FSDGarden/learn-note/blob/master/elk/log2logstashPipelineConfig/zipkin-general-logback's%20log%20in%20logstash%20pipeline%20config.md)
+* [zipkin 自定义 logback 日志 在 logstash 的管道配置](https://gitee.com/FSDGarden/learn-note/blob/master/elk/log2logstashPipelineConfig/zipkin-customize-logback's%20log%20in%20logstash%20pipeline%20config.md)
