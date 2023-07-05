@@ -25,6 +25,7 @@
         <mysql.version>8.0.31</mysql.version>
         <mybatis-plus.version>3.4.1</mybatis-plus.version>
         <druid.version>1.2.4</druid.version>
+        <log4j-spring-boot.version>2.14.0</log4j-spring-boot.version>
     </properties>
 
     <dependencyManagement>
