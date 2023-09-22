@@ -23,6 +23,10 @@ spring:
     base-url: ${ZIPKIN_BASEURL:http://159.75.138.212:9411/}
     service:
       name: ${ZIPKIN_SERVICE_NAME:consumer}
+  security:
+    user:
+      name: garden
+      password: garden520
 
 feign:
   sentinel:
@@ -46,3 +50,17 @@ seata:
       # seata-server注册nacos服务地址
       server-addr: ${NACOS_DISCOVERY_SERVERADDR:159.75.138.212:8848}
       group: SEATA_GROUP
+
+management:
+  endpoint:
+    shutdown:
+      # 不需暴露端点时设置为true
+      enabled: false
+  endpoints:
+    web:
+      # 暴露端点的基础路径
+      base-path: /exporter
+      # 暴露端点的指标，默认为health和info，include为设置包含的指标，exclude为设置排除的指标。'*' 符号代表所有
+      exposure:
+        include: prometheus
+        #exclude: beans
