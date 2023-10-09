@@ -12,7 +12,7 @@ import com.garden.seata.order.entity.OrderTblEntity;
  */
 public interface OrderTblService extends IService<OrderTblEntity> {
 
-    void create(String userId, String commodityCode, Integer count);
+    OrderTblEntity create(String userId, String commodityCode, Integer count);
 
 }
 
