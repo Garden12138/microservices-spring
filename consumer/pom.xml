@@ -70,6 +70,12 @@
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-registry-prometheus</artifactId>
         </dependency>
+        <!-- common redis -->
+        <dependency>
+            <groupId>com.garden</groupId>
+            <artifactId>common-redis</artifactId>
+            <version>1.0.0</version>
+        </dependency>
     </dependencies>
 
     <build>

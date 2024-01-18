@@ -1,10 +1,12 @@
 package com.garden.consumer.controller;
 
 import com.garden.consumer.feign.ProviderFeign;
+import com.garden.redis.util.RedisUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -20,6 +22,9 @@ public class ConsumerController {
     @Value("${useLocalCache:false}")
     private boolean useLocalCache;
 
+    @Autowired
+    private RedisUtil redisUtil;
+
     @GetMapping("/hi")
     public String hi() {
         return providerFeign.hi("consumer");
@@ -28,6 +33,16 @@ public class ConsumerController {
     @GetMapping("/config/dev/useLocalCache")
     public boolean get() {
         return useLocalCache;
+    }
+
+    @GetMapping("/redisStringAdd")
+    public boolean redisStringAdd(@RequestParam String key, @RequestParam String value) {
+        return redisUtil.set(key, value);
+    }
+
+    @GetMapping("/redisStringGet")
+    public String redisStringGet(@RequestParam String key) {
+        return String.valueOf(redisUtil.get(key));
     }
 
 }

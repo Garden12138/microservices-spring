@@ -15,6 +15,7 @@
         <module>seata-stock</module>
         <module>seata-order</module>
         <module>seata-account</module>
+        <module>common</module>
     </modules>
 
     <properties>
