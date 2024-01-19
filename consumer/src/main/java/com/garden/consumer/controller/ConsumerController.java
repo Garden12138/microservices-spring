@@ -1,7 +1,9 @@
 package com.garden.consumer.controller;
 
 import com.garden.consumer.feign.ProviderFeign;
-import com.garden.redis.util.RedisUtil;
+import com.garden.redis.utils.RedisBloomFilterHelper;
+import com.garden.redis.utils.RedisBloomFilterUtil;
+import com.garden.redis.utils.RedisUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
@@ -25,6 +27,12 @@ public class ConsumerController {
     @Autowired
     private RedisUtil redisUtil;
 
+    @Autowired
+    private RedisBloomFilterHelper redisBloomFilterHelper;
+
+    @Autowired
+    private RedisBloomFilterUtil redisBloomFilterUtil;
+
     @GetMapping("/hi")
     public String hi() {
         return providerFeign.hi("consumer");
@@ -43,6 +51,21 @@ public class ConsumerController {
     @GetMapping("/redisStringGet")
     public String redisStringGet(@RequestParam String key) {
         return String.valueOf(redisUtil.get(key));
+    }
+
+    @GetMapping("/addRedisBloomFilter")
+    public boolean addRedisBloomFilter(@RequestParam String filterName, @RequestParam String value) {
+        try {
+            redisBloomFilterUtil.addByBloomFilter(redisBloomFilterHelper, filterName, value);
+        } catch (Exception e) {
+            return false;
+        }
+        return true;
+    }
+
+    @GetMapping("/checkRedisBloomFilter")
+    public boolean checkRedisBloomFilter(@RequestParam String filterName, @RequestParam String value) {
+        return redisBloomFilterUtil.includeByBloomFilter(redisBloomFilterHelper, filterName, value);
     }
 
 }

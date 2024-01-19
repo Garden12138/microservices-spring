@@ -1,6 +1,8 @@
 package com.garden.redis.config;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import com.garden.redis.utils.RedisBloomFilterHelper;
+import com.google.common.base.Charsets;
+import com.google.common.hash.Funnel;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
@@ -16,15 +18,11 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 @Configuration
 public class RedisConfig {
 
-    @Autowired
-    private LettuceConnectionFactory factory;
-
     /**
-     * RedisTemplate配置
-     * 注意： 注入的是LettuceConnectionFactory
+     * RedisTemplate 初始化
      */
     @Bean
-    public RedisTemplate<String, Object> redisTemplate() {
+    public RedisTemplate<String, Object> redisTemplate(LettuceConnectionFactory factory) {
         RedisTemplate<String, Object> redisTemplate = new RedisTemplate<>();
         redisTemplate.setConnectionFactory(factory);
         redisTemplate.setKeySerializer(keySerializer());
@@ -35,17 +33,27 @@ public class RedisConfig {
     }
 
     /**
-     * key序列化
+     * key 序列化方式
      */
     private RedisSerializer<String> keySerializer() {
         return new StringRedisSerializer();
     }
 
     /**
-     * value序列化
+     * value 序列化方式
      */
     private RedisSerializer<Object> valueSerializer() {
         return new GenericJackson2JsonRedisSerializer();
+    }
+
+    /**
+     * 字符串布隆过滤器初始化
+     *
+     * @return
+     */
+    @Bean
+    public RedisBloomFilterHelper<String> initStringBloomFilterHelper() {
+        return new RedisBloomFilterHelper<>((Funnel<String>) (from, into) -> into.putString(from, Charsets.UTF_8), 1000000, 0.01);
     }
 
 }
