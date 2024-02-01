@@ -1,9 +1,11 @@
 package com.garden.consumer.controller;
 
 import com.garden.consumer.feign.ProviderFeign;
+import com.garden.redis.annotation.RedisSingleLock;
 import com.garden.redis.utils.RedisBloomFilterHelper;
 import com.garden.redis.utils.RedisBloomFilterUtil;
 import com.garden.redis.utils.RedisUtil;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * Created by Garden on 7/29/21 5:38 PM
  */
+@Slf4j
 @RestController
 @RefreshScope
 public class ConsumerController {
@@ -66,6 +69,13 @@ public class ConsumerController {
     @GetMapping("/checkRedisBloomFilter")
     public boolean checkRedisBloomFilter(@RequestParam String filterName, @RequestParam String value) {
         return redisBloomFilterUtil.includeByBloomFilter(redisBloomFilterHelper, filterName, value);
+    }
+
+    @GetMapping("/redisSingleLock")
+    @RedisSingleLock(retryTimes = 3)
+    public Boolean redisSingleLock(@RequestParam String key) {
+        log.info("redisSingleLock method doing...");
+        return true;
     }
 
 }

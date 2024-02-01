@@ -7,7 +7,7 @@
   * spring-cloud：2020.0.1
   * spring-cloud-alibaba：2021.1
 * 集成生态
-  * Nacos + SpringCloud Gateway + SprngCloud Sleuth + Zipkin + Sentinel + Seata + Redis(bloom)
+  * Nacos + SpringCloud Gateway + SprngCloud Sleuth + Zipkin + Sentinel + Seata + Redis(bloom+lock)
 
 #### 模块介绍
 * gateway：业务网关-8764
