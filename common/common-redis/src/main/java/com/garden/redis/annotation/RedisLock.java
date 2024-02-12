@@ -5,7 +5,7 @@ import java.lang.annotation.*;
 @Target({ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
-public @interface RedisSingleLock {
+public @interface RedisLock {
 
     /**
      * redis key
@@ -34,5 +34,12 @@ public @interface RedisSingleLock {
      * @return mills
      */
     long retryDurationMills() default 200;
+
+    /**
+     * 模式：single为单机，distributed为集群
+     *
+     * @return
+     */
+    String model() default "single";
 
 }

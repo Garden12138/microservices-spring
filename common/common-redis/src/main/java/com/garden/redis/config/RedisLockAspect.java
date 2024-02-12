@@ -1,6 +1,6 @@
 package com.garden.redis.config;
 
-import com.garden.redis.annotation.RedisSingleLock;
+import com.garden.redis.annotation.RedisLock;
 import com.garden.redis.utils.RedisDistributedLockUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -34,18 +34,20 @@ public class RedisLockAspect {
      * @return
      * @throws Throwable
      */
-    @Around("@annotation(com.garden.redis.annotation.RedisSingleLock)")
-    public Object aroundRedisSingleLock(ProceedingJoinPoint pjp) throws Throwable {
+    @Around("@annotation(com.garden.redis.annotation.RedisLock)")
+    public Object aroundRedisLock(ProceedingJoinPoint pjp) throws Throwable {
         Method method = ((MethodSignature) pjp.getSignature()).getMethod();
-        RedisSingleLock redisSingleLock = method.getAnnotation(RedisSingleLock.class);
-        String key = redisSingleLock.value();
+        RedisLock redisLock = method.getAnnotation(RedisLock.class);
+        String key = redisLock.value();
         if (StringUtils.isEmpty(key)) {
             Object[] args = pjp.getArgs();
             key = Arrays.toString(args);
         }
+        String model = redisLock.model();
         // 创建锁
-        boolean lock = redisDistributedLockUtil.singleLock(key, redisSingleLock.expireMills(),
-                redisSingleLock.retryTimes(), redisSingleLock.retryDurationMills());
+        boolean lock = "distributed".equals(model)
+                ? redisDistributedLockUtil.distributedLock(key, redisLock.expireMills(), redisLock.retryTimes(), redisLock.retryDurationMills())
+                : redisDistributedLockUtil.singleLock(key, redisLock.expireMills(), redisLock.retryTimes(), redisLock.retryDurationMills());
         if (!lock) {
             log.error("get lock failed, key: {}", key);
             return null;
@@ -57,7 +59,9 @@ public class RedisLockAspect {
         } catch (Exception e) {
             log.error("execute locked method occurred an exception: {}, key: {}", e.getMessage(), key);
         } finally {
-            boolean releaseResult = redisDistributedLockUtil.singleUnlock(key);
+            boolean releaseResult = "distributed".equals(model)
+                    ? redisDistributedLockUtil.distributedUnLock(key)
+                    : redisDistributedLockUtil.singleUnlock(key);
             log.info("release lock success: {}, key: {}", releaseResult, key);
         }
         return null;

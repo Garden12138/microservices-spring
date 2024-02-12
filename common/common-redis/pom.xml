@@ -14,6 +14,11 @@
 
     <name>common-redis</name>
 
+    <properties>
+        <guava.version>33.0.0-jre</guava.version>
+        <redisson.version>2.15.2</redisson.version>
+    </properties>
+
     <dependencies>
         <!-- springboot data redis 2.x版本默认使用lettuce实现 -->
         <dependency>
@@ -29,7 +34,18 @@
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
-            <version>33.0.0-jre</version>
+            <version>${guava.version}</version>
+        </dependency>
+        <!-- aspectj -->
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+        </dependency>
+        <!-- redisson -->
+        <dependency>
+            <groupId>org.redisson</groupId>
+            <artifactId>redisson</artifactId>
+            <version>${redisson.version}</version>
         </dependency>
     </dependencies>
 

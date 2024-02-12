@@ -1,7 +1,7 @@
 package com.garden.consumer.controller;
 
 import com.garden.consumer.feign.ProviderFeign;
-import com.garden.redis.annotation.RedisSingleLock;
+import com.garden.redis.annotation.RedisLock;
 import com.garden.redis.utils.RedisBloomFilterHelper;
 import com.garden.redis.utils.RedisBloomFilterUtil;
 import com.garden.redis.utils.RedisUtil;
@@ -72,9 +72,16 @@ public class ConsumerController {
     }
 
     @GetMapping("/redisSingleLock")
-    @RedisSingleLock(retryTimes = 3)
+    @RedisLock(retryTimes = 3)
     public Boolean redisSingleLock(@RequestParam String key) {
         log.info("redisSingleLock method doing...");
+        return true;
+    }
+
+    @GetMapping("/redisDistributedLock")
+    @RedisLock(retryTimes = 3, model = "distributed")
+    public Boolean redisDistributedLock(@RequestParam String key) {
+        log.info("redisDistributedLock method doing...");
         return true;
     }
 
