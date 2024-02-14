@@ -130,11 +130,12 @@ public class RedisDistributedLockUtil {
      * @return
      */
     public boolean distributedLock(String key, long expire) {
+        RLock lock = redissonClient.getLock(key);
         try {
-            RLock lock = redissonClient.getLock(key);
             return lock.tryLock(expire, TimeUnit.MILLISECONDS);
         } catch (Exception e) {
             log.error("distributedLock occurred an exception: {}, key : {}", e.getMessage(), key);
+            Thread.currentThread().interrupt();
             return false;
         }
     }

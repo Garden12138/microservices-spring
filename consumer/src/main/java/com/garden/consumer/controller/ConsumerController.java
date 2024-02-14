@@ -71,17 +71,41 @@ public class ConsumerController {
         return redisBloomFilterUtil.includeByBloomFilter(redisBloomFilterHelper, filterName, value);
     }
 
+    /**
+     * ab -n 10 -c 10 http://localhost:8763/redisSingleLock?key=user:garden
+     *
+     * @param key
+     * @return
+     */
     @GetMapping("/redisSingleLock")
     @RedisLock(retryTimes = 3)
     public Boolean redisSingleLock(@RequestParam String key) {
         log.info("redisSingleLock method doing...");
+        try {
+            log.info("thread {} is sleeping,", Thread.currentThread().getName());
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         return true;
     }
 
+    /**
+     * ab -n 20 -c 10 http://localhost:8763/redisDistributedLock?key=user:garden
+     *
+     * @param key
+     * @return
+     */
     @GetMapping("/redisDistributedLock")
     @RedisLock(retryTimes = 3, model = "distributed")
     public Boolean redisDistributedLock(@RequestParam String key) {
         log.info("redisDistributedLock method doing...");
+        try {
+            log.info("thread {} is sleeping,", Thread.currentThread().getName());
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         return true;
     }
 
