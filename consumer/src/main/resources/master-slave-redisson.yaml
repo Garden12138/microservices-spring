@@ -49,4 +49,4 @@ nettyThreads: 0
 # Redisson的对象编码类是用于将对象进行序列化和反序列化，以实现对该对象在Redis里的读取和存储。
 codec: !<org.redisson.codec.JsonJacksonCodec> {}
 # 通道模式。ransportMode.NIO;TransportMode.EPOLL（Linux）;TransportMode.KQUEUE（macOS）
-"transportMode": NIO
+transportMode: "NIO"
