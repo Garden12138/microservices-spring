@@ -29,7 +29,7 @@ spring:
       password: garden520
   redis:
     database: 0
-    port: 16379
+    port: 6379
     host: 114.132.78.39
     password: garden520
     timeout: 5000

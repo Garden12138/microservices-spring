@@ -24,7 +24,8 @@ public class RedissonConfig {
     @Bean(destroyMethod = "shutdown")
     public RedissonClient redissonClient() throws IOException {
 //        Config config = Config.fromYAML(new ClassPathResource("master-slave-redisson.yaml").getInputStream());
-        Config config = Config.fromYAML(new ClassPathResource("sentinel-redisson.yaml").getInputStream());
+//        Config config = Config.fromYAML(new ClassPathResource("sentinel-redisson.yaml").getInputStream());
+        Config config = Config.fromYAML(new ClassPathResource("cluster-redisson.yaml").getInputStream());
         return Redisson.create(config);
     }
 
