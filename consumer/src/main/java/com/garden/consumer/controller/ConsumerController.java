@@ -1,6 +1,8 @@
 package com.garden.consumer.controller;
 
+import com.garden.consumer.entity.SpringCacheDemo;
 import com.garden.consumer.feign.ProviderFeign;
+import com.garden.consumer.service.SpringCacheDemoService;
 import com.garden.redis.annotation.RedisLock;
 import com.garden.redis.utils.RedisBloomFilterHelper;
 import com.garden.redis.utils.RedisBloomFilterUtil;
@@ -35,6 +37,9 @@ public class ConsumerController {
 
     @Autowired
     private RedisBloomFilterUtil redisBloomFilterUtil;
+
+    @Autowired
+    private SpringCacheDemoService springCacheDemoService;
 
     @GetMapping("/hi")
     public String hi() {
@@ -107,6 +112,28 @@ public class ConsumerController {
             throw new RuntimeException(e);
         }
         return true;
+    }
+
+    @GetMapping("/springcacheredis")
+    public Object springCacheRedis(@RequestParam String method, @RequestParam Long id, @RequestParam String name) {
+        log.info("springCacheRedis method doing...");
+        try {
+            if ("save".equals(method)) {
+                SpringCacheDemo springCacheDemo = new SpringCacheDemo();
+                springCacheDemo.setId(id);
+                springCacheDemo.setName(name);
+                return springCacheDemoService.save(springCacheDemo);
+            } else if ("get".equals(method)) {
+                return springCacheDemoService.getById(id);
+            } else if ("delete".equals(method)) {
+                return springCacheDemoService.deleteById(id);
+            } else {
+                throw new RuntimeException("springCacheRedis occur exception：invalid method");
+            }
+        } catch (Exception e) {
+            log.error("springCacheRedis occur exception：{}", e.getMessage());
+            throw new RuntimeException(e);
+        }
     }
 
 }
