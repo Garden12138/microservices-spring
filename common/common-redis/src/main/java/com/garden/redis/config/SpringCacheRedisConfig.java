@@ -46,7 +46,7 @@ public class SpringCacheRedisConfig extends CachingConfigurerSupport {
                 .defaultCacheConfig()
                 .serializeKeysWith(RedisSerializationContext.SerializationPair.fromSerializer(new StringRedisSerializer())) //设置key的序列化为String
                 .serializeValuesWith(RedisSerializationContext.SerializationPair.fromSerializer(new GenericJackson2JsonRedisSerializer())) //设置value的序列化为JSON
-                .computePrefixWith(name -> name + ":") //覆盖默认的构造key
+                .computePrefixWith(name -> name + ":") //覆盖默认的构造key，默认构造的key包含两个冒号
                 .disableCachingNullValues() //设置不返回null
                 .entryTtl(duration); //设置缓存过期时间
     }
