@@ -29,7 +29,7 @@ spring:
       password: garden520
   redis:
     database: 0
-    port: 6379
+    port: 16379
     host: 114.132.78.39
     password: garden520
     timeout: 5000
@@ -77,3 +77,36 @@ management:
       exposure:
         include: prometheus
         #exclude: beans
+
+garden:
+  redis:
+    master-slave:
+      bean-class: org.springframework.data.redis.core.RedisTemplate
+      nodes:
+        - name: master
+          host: 114.132.78.39
+          port: 16379
+          password: garden520
+          database: 0
+          lettuce-pool-max-active: 8
+          lettuce-pool-max-wait: 10000
+          lettuce-pool-max-idle: 8
+          lettuce-pool-min-idle: 0
+        - name: slave1
+          host: 114.132.78.39
+          port: 16378
+          password: garden520
+          database: 0
+          lettuce-pool-max-active: 8
+          lettuce-pool-max-wait: 10000
+          lettuce-pool-max-idle: 8
+          lettuce-pool-min-idle: 0
+        - name: slave2
+          host: 114.132.78.39
+          port: 16377
+          password: garden520
+          database: 0
+          lettuce-pool-max-active: 8
+          lettuce-pool-max-wait: 10000
+          lettuce-pool-max-idle: 8
+          lettuce-pool-min-idle: 0

@@ -6,6 +6,7 @@ import com.garden.consumer.service.SpringCacheDemoService;
 import com.garden.redis.annotation.RedisLock;
 import com.garden.redis.utils.RedisBloomFilterHelper;
 import com.garden.redis.utils.RedisBloomFilterUtil;
+import com.garden.redis.utils.RedisMasterSlaveUtil;
 import com.garden.redis.utils.RedisUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,6 +41,9 @@ public class ConsumerController {
 
     @Autowired
     private SpringCacheDemoService springCacheDemoService;
+
+    @Autowired
+    private RedisMasterSlaveUtil redisMasterSlaveUtil;
 
     @GetMapping("/hi")
     public String hi() {
@@ -134,6 +138,16 @@ public class ConsumerController {
             log.error("springCacheRedis occur exception：{}", e.getMessage());
             throw new RuntimeException(e);
         }
+    }
+
+    @GetMapping("/redisMasterSlaveStringAdd")
+    public boolean redisMasterSlaveStringAdd(@RequestParam String key, @RequestParam String value) {
+        return redisMasterSlaveUtil.set(key, value);
+    }
+
+    @GetMapping("/redisMasterSlaveStringGet")
+    public String redisMasterSlaveStringGet(@RequestParam String key) {
+        return String.valueOf(redisMasterSlaveUtil.get(key));
     }
 
 }
