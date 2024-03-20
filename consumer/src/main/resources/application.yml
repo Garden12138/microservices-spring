@@ -29,8 +29,8 @@ spring:
       password: garden520
   redis:
     database: 0
-    port: 16379
-    host: 114.132.78.39
+#    port: 16379
+#    host: 114.132.78.39
     password: garden520
     timeout: 5000
     lettuce:
@@ -40,6 +40,9 @@ spring:
         max-wait: 10000
         max-idle: 8
         min-idle: 0
+    sentinel:
+      nodes: 114.132.78.39:26377,114.132.78.39:26378,114.132.78.39:26379
+      master: mymaster
 
 feign:
   sentinel:
