@@ -9,6 +9,8 @@ import com.garden.redis.utils.RedisBloomFilterUtil;
 import com.garden.redis.utils.RedisMasterSlaveUtil;
 import com.garden.redis.utils.RedisUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.redisson.api.RBucket;
+import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
@@ -44,6 +46,9 @@ public class ConsumerController {
 
     @Autowired
     private RedisMasterSlaveUtil redisMasterSlaveUtil;
+
+    @Autowired
+    private RedissonClient redissonClient;
 
     @GetMapping("/hi")
     public String hi() {
@@ -149,5 +154,19 @@ public class ConsumerController {
     public String redisMasterSlaveStringGet(@RequestParam String key) {
         return String.valueOf(redisMasterSlaveUtil.get(key));
     }
+
+    @GetMapping("/redissonStringAdd")
+    public boolean redissonStringAdd(@RequestParam String key, @RequestParam String value) {
+        RBucket<String> rBucket = redissonClient.getBucket(key);
+        rBucket.set(value);
+        return true;
+    }
+
+    @GetMapping("/redissonStringGet")
+    public String redissonStringGet(@RequestParam String key) {
+        RBucket<String> rBucket = redissonClient.getBucket(key);
+        return rBucket.get();
+    }
+
 
 }
