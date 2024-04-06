@@ -2,6 +2,7 @@ package com.garden.consumer.controller;
 
 import com.garden.consumer.entity.SpringCacheDemo;
 import com.garden.consumer.feign.ProviderFeign;
+import com.garden.consumer.service.CounterService;
 import com.garden.consumer.service.SpringCacheDemoService;
 import com.garden.redis.annotation.RedisLock;
 import com.garden.redis.utils.RedisBloomFilterHelper;
@@ -53,6 +54,9 @@ public class ConsumerController {
 
     @Autowired
     private RedissonClient redissonClient;
+
+    @Autowired
+    private CounterService counterService;
 
     @GetMapping("/hi")
     public String hi() {
@@ -185,6 +189,20 @@ public class ConsumerController {
         r.put("sessionId", session.getId());
         r.put("value", value);
         return r;
+    }
+
+    @GetMapping("/counter")
+    public long counter(@RequestParam String method, @RequestParam String key) {
+        if ("increment".equals(method)) {
+            return counterService.increment(key);
+        } else if ("getCount".equals(method)) {
+            return counterService.getCount(key);
+        } else if ("reset".equals(method)) {
+            counterService.reset(key);
+            return 0L;
+        } else {
+            throw new RuntimeException("counter occur exception：invalid method");
+        }
     }
 
 
