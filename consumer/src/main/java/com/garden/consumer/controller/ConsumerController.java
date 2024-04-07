@@ -3,6 +3,7 @@ package com.garden.consumer.controller;
 import com.garden.consumer.entity.SpringCacheDemo;
 import com.garden.consumer.feign.ProviderFeign;
 import com.garden.consumer.service.CounterService;
+import com.garden.consumer.service.LookupTableService;
 import com.garden.consumer.service.SpringCacheDemoService;
 import com.garden.redis.annotation.RedisLock;
 import com.garden.redis.utils.RedisBloomFilterHelper;
@@ -57,6 +58,9 @@ public class ConsumerController {
 
     @Autowired
     private CounterService counterService;
+
+    @Autowired
+    private LookupTableService lookupTableService;
 
     @GetMapping("/hi")
     public String hi() {
@@ -203,6 +207,11 @@ public class ConsumerController {
         } else {
             throw new RuntimeException("counter occur exception：invalid method");
         }
+    }
+
+    @GetMapping("/lookupTableSet")
+    public boolean lookupTableSet(@RequestParam String key, @RequestParam String field, @RequestParam Object value) {
+        return lookupTableService.hset(key, field, value);
     }
 
 
