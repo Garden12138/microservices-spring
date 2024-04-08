@@ -4,6 +4,7 @@ import com.garden.consumer.entity.SpringCacheDemo;
 import com.garden.consumer.feign.ProviderFeign;
 import com.garden.consumer.service.CounterService;
 import com.garden.consumer.service.LookupTableService;
+import com.garden.consumer.service.SetOpsService;
 import com.garden.consumer.service.SpringCacheDemoService;
 import com.garden.redis.annotation.RedisLock;
 import com.garden.redis.utils.RedisBloomFilterHelper;
@@ -23,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.servlet.http.HttpSession;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Created by Garden on 7/29/21 5:38 PM
@@ -61,6 +63,9 @@ public class ConsumerController {
 
     @Autowired
     private LookupTableService lookupTableService;
+
+    @Autowired
+    private SetOpsService setOpsService;
 
     @GetMapping("/hi")
     public String hi() {
@@ -214,5 +219,22 @@ public class ConsumerController {
         return lookupTableService.hset(key, field, value);
     }
 
+    @GetMapping("/setOpsAdd")
+    public long setOpsAdd(@RequestParam String key, @RequestParam Object value) {
+        return setOpsService.addToSet(key, value);
+    }
+
+    @GetMapping("/setOps")
+    public Set<Object> setOps(@RequestParam String method, @RequestParam String key1, @RequestParam String key2) {
+        if ("union".equals(method)) {
+            return setOpsService.union(key1, key2);
+        } else if ("intersect".equals(method)) {
+            return setOpsService.intersect(key1, key2);
+        } else if ("difference".equals(method)) {;
+            return setOpsService.difference(key1, key2);
+        } else {
+            throw new RuntimeException("setOps occur exception：invalid method");
+        }
+    }
 
 }
