@@ -1,5 +1,7 @@
 package com.garden.consumer.service;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -10,7 +12,9 @@ public interface LookupTableService {
 
     Object hget(String key, String item);
 
-    Map<Object, Object> hmget(String key);
+    List<Object> hmget(String key, Collection<String> fields);
+
+    Map<Object, Object> hgetall(String key);
 
     boolean hset(String key, String item, Object value);
 

@@ -5,7 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -25,7 +25,12 @@ public class LookupTableServiceImpl implements LookupTableService {
     }
 
     @Override
-    public Map<Object, Object> hmget(String key) {
+    public List<Object> hmget(String key, Collection<String> fields) {
+        return redisTemplate.opsForHash().multiGet(key, Collections.singleton(fields));
+    }
+
+    @Override
+    public Map<Object, Object> hgetall(String key) {
         return redisTemplate.opsForHash().entries(key);
     }
 
