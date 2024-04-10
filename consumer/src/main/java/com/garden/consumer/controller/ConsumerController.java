@@ -3,6 +3,7 @@ package com.garden.consumer.controller;
 import com.garden.consumer.entity.SpringCacheDemo;
 import com.garden.consumer.feign.ProviderFeign;
 import com.garden.consumer.service.*;
+import com.garden.consumer.service.impl.RedisMessageQueueProducer;
 import com.garden.redis.annotation.RedisLock;
 import com.garden.redis.annotation.RedisRateLimiter;
 import com.garden.redis.utils.RedisBloomFilterHelper;
@@ -67,6 +68,9 @@ public class ConsumerController {
 
     @Autowired
     private RedisRateLimiterService redisRateLimiterService;
+
+    @Autowired
+    private RedisMessageQueueProducer redisMessageQueueProducer;
 
     @GetMapping("/hi")
     public String hi() {
@@ -231,7 +235,8 @@ public class ConsumerController {
             return setOpsService.union(key1, key2);
         } else if ("intersect".equals(method)) {
             return setOpsService.intersect(key1, key2);
-        } else if ("difference".equals(method)) {;
+        } else if ("difference".equals(method)) {
+            ;
             return setOpsService.difference(key1, key2);
         } else {
             throw new RuntimeException("setOps occur exception：invalid method");
@@ -241,6 +246,7 @@ public class ConsumerController {
     /**
      * ab -n 50 -c 10 http://localhost:8763/redisApiRateLimiter
      * ab -n 1 -c 1 http://localhost:8763/redisApiRateLimiter
+     *
      * @return
      */
     @RedisRateLimiter(time = 120, count = 50)
@@ -252,11 +258,24 @@ public class ConsumerController {
     /**
      * ab -n 50 -c 10 http://localhost:8763/redisMethodRateLimiter
      * ab -n 1 -c 1 http://localhost:8763/redisMethodRateLimiter
+     *
      * @return
      */
     @GetMapping("/redisMethodRateLimiter")
     public String redisMethodRateLimiter() {
         redisRateLimiterService.doMethod();
+        return "success";
+    }
+
+    @GetMapping("/redisMessageQueueProducer")
+    public String redisMessageQueueProducer(@RequestParam String method, @RequestParam String topic, @RequestParam String message) {
+        if ("pub".equals(method)) {
+            redisMessageQueueProducer.sendMessageByPub(topic, message);
+        } else if ("list".equals(method)) {
+            // TODO
+        } else {
+            throw new RuntimeException("redisMessageQueueProducer occur exception：invalid method");
+        }
         return "success";
     }
 
