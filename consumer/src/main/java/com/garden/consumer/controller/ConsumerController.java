@@ -70,9 +70,6 @@ public class ConsumerController {
     @Autowired
     private RedisMessageQueueProducer redisMessageQueueProducer;
 
-    @Autowired
-    private RedisStreamUtil redisStreamUtil;
-
     @GetMapping("/hi")
     public String hi() {
         return providerFeign.hi("consumer");
@@ -275,10 +272,7 @@ public class ConsumerController {
         } else if ("list".equals(method)) {
             // TODO
         } else if ("stream".equals(method)) {
-            Map<String, Object> msg = new HashMap<>();
-            msg.put("message", message);
-            msg.put("createTime", new Date());
-            redisStreamUtil.addMap(topic, msg);
+            redisMessageQueueProducer.sendMessageByStream(topic, message);
         } else {
             throw new RuntimeException("redisMessageQueueProducer occur exception：invalid method");
         }
