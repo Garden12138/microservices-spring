@@ -122,3 +122,15 @@ garden:
           lettuce-pool-max-wait: 10000
           lettuce-pool-max-idle: 8
           lettuce-pool-min-idle: 0
+    mq:
+      streams:
+        # 消息队列名称（定义为Topic）
+        - keyName: stream:producer:1
+          # 消费组
+          groups:
+            - groupName: group_consumers_1
+              consumers:
+                # 消费者及其监听器类
+                - consumerName: consumer_1
+                  listenerClass: com.garden.consumer.listener.RedisStreamConsumer1
+

@@ -6,10 +6,7 @@ import com.garden.consumer.service.*;
 import com.garden.consumer.service.impl.RedisMessageQueueProducer;
 import com.garden.redis.annotation.RedisLock;
 import com.garden.redis.annotation.RedisRateLimiter;
-import com.garden.redis.utils.RedisBloomFilterHelper;
-import com.garden.redis.utils.RedisBloomFilterUtil;
-import com.garden.redis.utils.RedisMasterSlaveUtil;
-import com.garden.redis.utils.RedisUtil;
+import com.garden.redis.utils.*;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RBucket;
 import org.redisson.api.RedissonClient;
@@ -21,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpSession;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -71,6 +69,9 @@ public class ConsumerController {
 
     @Autowired
     private RedisMessageQueueProducer redisMessageQueueProducer;
+
+    @Autowired
+    private RedisStreamUtil redisStreamUtil;
 
     @GetMapping("/hi")
     public String hi() {
@@ -273,6 +274,11 @@ public class ConsumerController {
             redisMessageQueueProducer.sendMessageByPub(topic, message);
         } else if ("list".equals(method)) {
             // TODO
+        } else if ("stream".equals(method)) {
+            Map<String, Object> msg = new HashMap<>();
+            msg.put("message", message);
+            msg.put("createTime", new Date());
+            redisStreamUtil.addMap(topic, msg);
         } else {
             throw new RuntimeException("redisMessageQueueProducer occur exception：invalid method");
         }
