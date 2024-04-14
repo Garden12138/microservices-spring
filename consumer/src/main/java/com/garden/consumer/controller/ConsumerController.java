@@ -270,7 +270,7 @@ public class ConsumerController {
         if ("pub".equals(method)) {
             redisMessageQueueProducer.sendMessageByPub(topic, message);
         } else if ("list".equals(method)) {
-            // TODO
+            redisMessageQueueProducer.sendMessageByList(topic, message);
         } else if ("stream".equals(method)) {
             redisMessageQueueProducer.sendMessageByStream(topic, message);
         } else {
