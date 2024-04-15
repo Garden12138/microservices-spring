@@ -18,28 +18,17 @@ public class RedisMessageQueueConsumerConfig {
     private static final String REDIS_MESSAGE_QUEUE_TOPIC = "redis-message-queue-topic";
 
     /**
-     * 消息监听适配器
+     * 消息监听容器
      *
+     * @param lettuceConnectionFactory
      * @param redisMessageQueueConsumer
      * @return
      */
     @Bean
-    public MessageListenerAdapter getMessageListenerAdapter(RedisMessageQueueConsumer redisMessageQueueConsumer) {
-        return new MessageListenerAdapter(redisMessageQueueConsumer, "onMessage");
-    }
-
-    /**
-     * 消息监听容器
-     *
-     * @param lettuceConnectionFactory
-     * @param messageListenerAdapter
-     * @return
-     */
-    @Bean
-    public RedisMessageListenerContainer getRedisMessageListenerContainer(LettuceConnectionFactory lettuceConnectionFactory, MessageListenerAdapter messageListenerAdapter) {
+    public RedisMessageListenerContainer getRedisMessageListenerContainer(LettuceConnectionFactory lettuceConnectionFactory, RedisMessageQueueConsumer redisMessageQueueConsumer) {
         RedisMessageListenerContainer redisMessageListenerContainer = new RedisMessageListenerContainer();
         redisMessageListenerContainer.setConnectionFactory(lettuceConnectionFactory);
-        redisMessageListenerContainer.addMessageListener(messageListenerAdapter, new PatternTopic(REDIS_MESSAGE_QUEUE_TOPIC));
+        redisMessageListenerContainer.addMessageListener(redisMessageQueueConsumer, new PatternTopic(REDIS_MESSAGE_QUEUE_TOPIC));
         return redisMessageListenerContainer;
     }
 

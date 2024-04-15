@@ -1,5 +1,6 @@
 package com.garden.consumer.service.impl;
 
+import com.alibaba.fastjson.JSON;
 import com.garden.redis.utils.RedisStreamUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -37,7 +38,7 @@ public class RedisMessageQueueProducer {
         Map<String, Object> msg = new HashMap<>();
         msg.put("message", message);
         msg.put("createTime", new Date());
-        stringRedisTemplate.convertAndSend(topic, msg);
+        stringRedisTemplate.convertAndSend(topic, JSON.toJSONString(msg));
     }
 
     public void sendMessageByStream(String topic, String message) {
