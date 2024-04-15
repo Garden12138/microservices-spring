@@ -133,4 +133,8 @@ garden:
                 # 消费者及其监听器类
                 - consumerName: consumer_1
                   listenerClass: com.garden.consumer.listener.RedisStreamConsumer1
+            - groupName: group_consumers_2
+              consumers:
+                - consumerName: consumer_2
+                  listenerClass: com.garden.consumer.listener.RedisStreamConsumer2
 

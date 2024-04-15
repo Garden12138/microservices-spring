@@ -26,7 +26,7 @@ public class RedisStreamConsumer1 implements StreamListener<String, MapRecord<St
             RecordId recordId = message.getId();
             Map<String, String> msg = message.getValue();
             // 模拟业务逻辑实现
-            log.info("stream: {}, messageId: {}, message: {}", streamKey, recordId, msg);
+            log.info("RedisStreamConsumer1 stream: {}, messageId: {}, message: {}", streamKey, recordId, msg);
             redisStreamUtil.ack(streamKey, "group_consumers_1", recordId.getValue());
             redisStreamUtil.del(streamKey, recordId.getValue());
         } catch (Exception e) {
