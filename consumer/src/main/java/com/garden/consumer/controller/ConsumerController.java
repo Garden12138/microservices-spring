@@ -18,10 +18,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpSession;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
 
 /**
  * Created by Garden on 7/29/21 5:38 PM
@@ -69,6 +68,9 @@ public class ConsumerController {
 
     @Autowired
     private RedisMessageQueueProducer redisMessageQueueProducer;
+
+    @Autowired
+    private UserSignService userSignService;
 
     @GetMapping("/hi")
     public String hi() {
@@ -275,6 +277,53 @@ public class ConsumerController {
             redisMessageQueueProducer.sendMessageByStream(topic, message);
         } else {
             throw new RuntimeException("redisMessageQueueProducer occur exception：invalid method");
+        }
+        return "success";
+    }
+
+    @GetMapping("/redisBitmapSign")
+    public String redisBitmapSign(@RequestParam Integer uid, @RequestParam String d) {
+        LocalDate today = LocalDate.parse(d, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+
+        {   // doSign
+            boolean signed = userSignService.doSign(uid, today);
+            if (signed) {
+                log.info("您已签到：" + today.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+            } else {
+                log.info("签到完成：" + today.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+            }
+        }
+
+        {   // checkSign
+            boolean signed = userSignService.checkSign(uid, today);
+            if (signed) {
+                log.info("您已签到：" + today.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+            } else {
+                log.info("尚未签到：" + today.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+            }
+        }
+
+        {   // getSignCount
+            long count = userSignService.getSignCount(uid, today);
+            log.info("本月签到次数：" + count);
+        }
+
+        {   // getContinuousSignCount
+            long count = userSignService.getContinuousSignCount(uid, today);
+            log.info("连续签到次数：" + count);
+        }
+
+        {   // getFirstSignDate
+            LocalDate date = userSignService.getFirstSignDate(uid, today);
+            log.info("本月首次签到：" + date.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+        }
+
+        {   // getSignInfo
+            log.info("当月签到情况：");
+            Map<String, Boolean> signInfo = new TreeMap<>(userSignService.getSignInfo(uid, today));
+            for (Map.Entry<String, Boolean> entry : signInfo.entrySet()) {
+                log.info(entry.getKey() + ": " + (entry.getValue() ? "√" : "-"));
+            }
         }
         return "success";
     }
