@@ -9,3 +9,7 @@ spring:
         file-extension: ${NACOS_CONFIG_FILEEXTENSION:yaml}
   profiles:
     active: ${PROFILES_ACTIVE:dev}
+
+logging:
+  level:
+    org.springframework.security: DEBUG

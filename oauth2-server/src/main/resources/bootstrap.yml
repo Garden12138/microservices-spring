@@ -1,0 +1,10 @@
+server:
+  port: ${SERVER_PORT:9401}
+
+spring:
+  application:
+    name: ${APPLICATION_NAME:oauth2-server}
+
+logging:
+  level:
+    org.springframework.security: DEBUG

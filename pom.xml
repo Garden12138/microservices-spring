@@ -16,6 +16,7 @@
         <module>seata-order</module>
         <module>seata-account</module>
         <module>common</module>
+        <module>oauth2-server</module>
     </modules>
 
     <properties>
